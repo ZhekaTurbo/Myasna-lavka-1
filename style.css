@@ -1,0 +1,82 @@
+/* Additional custom styles for Myasna Lavka */
+
+/* Custom selection color */
+::selection {
+    background: rgba(251, 191, 36, 0.3);
+    color: #f5f5f5;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #404040;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d97706;
+}
+
+/* Input autofill fix for dark theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f5f5f5;
+    -webkit-box-shadow: 0 0 0px 1000px #262626 inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Smooth image loading */
+img {
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+img[data-src] {
+    opacity: 0;
+}
+
+/* Gold shimmer effect for special elements */
+.gold-shimmer {
+    background: linear-gradient(
+        90deg,
+        #b45309 0%,
+        #fbbf24 50%,
+        #b45309 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Text balance for better typography */
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+/* Prevent layout shift */
+.aspect-square {
+    aspect-ratio: 1 / 1;
+}
+
+.aspect-\[4\/3\] {
+    aspect-ratio: 4 / 3;
+}
+
+.aspect-\[4\/5\] {
+    aspect-ratio: 4 / 5;
+}

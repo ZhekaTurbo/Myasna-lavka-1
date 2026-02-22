@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>М'ясна Лавка — Преміальна М'ясна Продукція</title>
+    <meta name="description" content="Преміальна м'ясна продукція з 28-денною витримкою. T-Bone, Рібай, Грудка Магре. Доставка по Києву.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        meat: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                            600: '#404040',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.6s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.9) 100%);
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(251, 191, 36, 0.15);
+        }
+        
+        .image-zoom {
+            transition: transform 0.6s ease;
+        }
+        
+        .group:hover .image-zoom {
+            transform: scale(1.1);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .separator-gold {
+            background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2 group">
+                <i data-lucide="beef" class="w-8 h-8 text-gold-400 group-hover:rotate-12 transition-transform duration-300"></i>
+                <span class="font-serif text-2xl font-bold tracking-wide">М'ясна Лавка</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-gray-300 hover:text-gold-400 transition-colors text-sm uppercase tracking-widest">Про нас</a>
+                <a href="#featured" class="text-gray-300 hover:text-gold-400 transition-colors text-sm uppercase tracking-widest">Пропозиція</a>
+                <a href="#catalog" class="text-gray-300 hover:text-gold-400 transition-colors text-sm uppercase tracking-widest">Каталог</a>
+                <a href="#contact" class="px-6 py-2 border border-gold-500 text-gold-400 hover:bg-gold-500 hover:text-meat-900 transition-all duration-300 uppercase tracking-widest text-sm font-medium">
+                    Замовити
+                </a>
+            </div>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-gold-400">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-meat-900 border-t border-gold-700/30 py-6 px-6 space-y-4">
+            <a href="#about" class="block text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Про нас</a>
+            <a href="#featured" class="block text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Пропозиція</a>
+            <a href="#catalog" class="block text-gray-300 hover:text-gold-400 transition-colors uppercase tracking-widest text-sm">Каталог</a>
+            <a href="#contact" class="block text-gold-400 uppercase tracking-widest text-sm font-medium mt-4">Замовити зараз</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=1920" 
+                 alt="Premium Meat" 
+                 class="w-full h-full object-cover opacity-60">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center pt-20">
+            <div class="inline-block mb-6 animate-fade-in-up">
+                <span class="px-4 py-2 border border-gold-500/50 text-gold-400 text-xs uppercase tracking-[0.3em] rounded-full">
+                    Premium Selection
+                </span>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.1s;">
+                Досконалість у<br>
+                <span class="gold-gradient-text italic">кожному відрубі</span>
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light animate-fade-in-up" style="animation-delay: 0.2s;">
+                Преміальне м'ясо з контрольованим дозріванням. Відібрані породи, ідеальна витримка, неперевершений смак.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                <a href="#catalog" class="group px-8 py-4 bg-gold-600 text-meat-900 font-semibold uppercase tracking-widest hover:bg-gold-500 transition-all duration-300 flex items-center gap-2">
+                    Замовити зараз
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#about" class="px-8 py-4 border border-gray-600 text-gray-300 hover:border-gold-500 hover:text-gold-400 transition-all duration-300 uppercase tracking-widest text-sm">
+                    Дізнатися більше
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gold-400 opacity-50"></i>
+        </div>
+    </section>
+
+    <!-- Features / Stats -->
+    <section id="about" class="py-20 bg-meat-800 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px separator-gold"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="reveal group">
+                    <div class="w-16 h-16 mx-auto mb-6 border border-gold-500/30 rounded-full flex items-center justify-center group-hover:border-gold-500 transition-colors">
+                        <i data-lucide="calendar" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <div class="font-serif text-4xl font-bold text-gold-400 mb-2">28</div>
+                    <div class="text-gray-400 uppercase tracking-widest text-sm">Днів витримки</div>
+                    <p class="mt-4 text-gray-500 text-sm">Контрольоване дозрівання для ідеальної ніжності</p>
+                </div>
+                
+                <div class="reveal group" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 mx-auto mb-6 border border-gold-500/30 rounded-full flex items-center justify-center group-hover:border-gold-500 transition-colors">
+                        <i data-lucide="leaf" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <div class="font-serif text-4xl font-bold text-gold-400 mb-2">100%</div>
+                    <div class="text-gray-400 uppercase tracking-widest text-sm">Natural Feed</div>
+                    <p class="mt-4 text-gray-500 text-sm">Натуральне харчування без гормонів та антибіотиків</p>
+                </div>
+                
+                <div class="reveal group" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 mx-auto mb-6 border border-gold-500/30 rounded-full flex items-center justify-center group-hover:border-gold-500 transition-colors">
+                        <i data-lucide="award" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <div class="font-serif text-4xl font-bold text-gold-400 mb-2">Premium</div>
+                    <div class="text-gray-400 uppercase tracking-widest text-sm">Selection</div>
+                    <p class="mt-4 text-gray-500 text-sm">Відбірні породи з перевірених ферм України</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product -->
+    <section id="featured" class="py-24 bg-meat-900 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="absolute -inset-4 bg-gold-500/10 rounded-sm blur-xl"></div>
+                    <div class="relative overflow-hidden rounded-sm aspect-[4/5]">
+                        <img src="https://zhekaturbo.github.io/Myasna-lavka/tbone_freepik.jpg" 
+                             alt="T-Bone Dry Aged" 
+                             class="w-full h-full object-cover image-zoom">
+                        <div class="absolute top-6 left-6 bg-gold-600 text-meat-900 px-4 py-2 text-xs font-bold uppercase tracking-widest">
+                            Пропозиція тижня
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal lg:pl-8">
+                    <span class="text-gold-400 uppercase tracking-[0.3em] text-sm">Особливий продукт</span>
+                    <h2 class="font-serif text-5xl md:text-6xl font-bold mt-4 mb-6">T-Bone<br>Dry Aged</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-gold-600 to-transparent mb-8"></div>
+                    
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Класичний стейк з двома текстурами м'яса: ніжне філе на одному боці кістки та соковитий стриплойн на іншому. 28 днів витримки забезпечують концентрований, горіховий смак з нотками сиру.
+                    </p>
+                    
+                    <div class="flex items-baseline gap-4 mb-8">
+                        <span class="font-serif text-4xl font-bold text-gold-400">580 ₴/кг</span>
+                        <span class="text-gray-500 line-through text-sm">650 ₴/кг</span>
+                    </div>
+                    
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-3 text-sm text-gray-400">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+                            <span>Вага від 800г до 1.2кг</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-400">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+                            <span>Витримка: 28 днів</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-400">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-gold-400"></i>
+                            <span>Порода: Ангус</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-flex items-center gap-3 px-8 py-4 border-2 border-gold-500 text-gold-400 hover:bg-gold-500 hover:text-meat-900 transition-all duration-300 uppercase tracking-widest text-sm font-semibold group">
+                        Бронювати
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <section id="catalog" class="py-24 bg-meat-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16 reveal">
+                <span class="text-gold-400 uppercase tracking-[0.3em] text-sm">Наш асортимент</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mt-4">Оберіть свій ідеальний стейк</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="group reveal card-hover bg-meat-900 overflow-hidden rounded-sm">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800" 
+                             alt="Рібай на кістці" 
+                             class="w-full h-full object-cover image-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-meat-900 via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-8 relative">
+                        <h3 class="font-serif text-2xl font-bold mb-2 group-hover:text-gold-400 transition-colors">Рібай на кістці</h3>
+                        <p class="text-gray-500 text-sm mb-4 h-12">Максимальна мармуровість та соковитість для справжніх гурманів.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-serif text-xl font-bold text-gold-400">620 ₴/кг</span>
+                            <button class="w-10 h-10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-meat-900 transition-all">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="group reveal card-hover bg-meat-900 overflow-hidden rounded-sm" style="transition-delay: 0.1s;">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?q=80&w=800" 
+                             alt="Грудка Магре" 
+                             class="w-full h-full object-cover image-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-meat-900 via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-8 relative">
+                        <h3 class="font-serif text-2xl font-bold mb-2 group-hover:text-gold-400 transition-colors">Грудка Магре</h3>
+                        <p class="text-gray-500 text-sm mb-4 h-12">Делікатне м'ясо з тонким шаром жиру. Ідеально з ягідним соусом.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-serif text-xl font-bold text-gold-400">450 ₴/кг</span>
+                            <button class="w-10 h-10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-meat-900 transition-all">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="group reveal card-hover bg-meat-900 overflow-hidden rounded-sm" style="transition-delay: 0.2s;">
+                    <div class="aspect-[4/3] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=800" 
+                             alt="Сет для бургерів" 
+                             class="w-full h-full object-cover image-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-meat-900 via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-8 relative">
+                        <h3 class="font-serif text-2xl font-bold mb-2 group-hover:text-gold-400 transition-colors">Сет для бургерів</h3>
+                        <p class="text-gray-500 text-sm mb-4 h-12">4 соковиті котлети з витриманої яловичини. Ресторан вдома.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-serif text-xl font-bold text-gold-400">380 ₴/кг</span>
+                            <button class="w-10 h-10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-meat-900 transition-all">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-24 bg-meat-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <img src="http://static.photos/texture/1200x800/1" class="w-full h-full object-cover" alt="Texture">
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10 reveal">
+            <i data-lucide="quote" class="w-12 h-12 text-gold-400/30 mx-auto mb-6"></i>
+            <h2 class="font-serif text-3xl md:text-4xl font-bold mb-8 leading-relaxed">
+                Ми знаємо про м'ясе все. Наша історія розпочалася з пристрасті до ідеального смаку. Ми керуємо процесом відбору та дозрівання з моменту від народження тварини до фінального продукту на вашій тарілці.
+            </h2>
+            <div class="w-24 h-px bg-gold-500 mx-auto mb-6"></div>
+            <p class="text-gold-400 uppercase tracking-widest text-sm">Майстерність у деталях</p>
+        </div>
+    </section>
+
+    <!-- Contact / Order Section -->
+    <section id="contact" class="py-24 bg-meat-800 relative">
+        <div class="absolute top-0 left-0 w-full h-px separator-gold"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <span class="text-gold-400 uppercase tracking-[0.3em] text-sm">Зв'яжіться з нами</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mt-4 mb-6">Зробіть замовлення</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Залиште свої контактні дані, і ми передзвонимо вам протягом 30 хвилин для підтвердження замовлення та уточнення деталей доставки.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-meat-700 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-gray-400 text-sm mb-1">Телефон</div>
+                                <a href="tel:+380501234567" class="text-white font-medium hover:text-gold-400 transition-colors">+38 (050) 123-45-67</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-meat-700 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-gray-400 text-sm mb-1">Адреса</div>
+                                <div class="text-white">м. Київ, вул. М'ясницька, 28</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-meat-700 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-gray-400 text-sm mb-1">Графік роботи</div>
+                                <div class="text-white">Щодня: 10:00 — 20:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal bg-meat-900 p-8 md:p-10 rounded-sm border border-meat-700" style="transition-delay: 0.2s;">
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Дякуємо! Ми зателефонуємо вам найближчим часом.');">
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-widest mb-2">Ваше ім'я</label>
+                            <input type="text" required 
+                                   class="w-full bg-meat-800 border border-meat-700 text-white px-4 py-3 focus:outline-none focus:border-gold-500 transition-colors placeholder-gray-600"
+                                   placeholder="Введіть ім'я">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-widest mb-2">Телефон</label>
+                            <input type="tel" required 
+                                   class="w-full bg-meat-800 border border-meat-700 text-white px-4 py-3 focus:outline-none focus:border-gold-500 transition-colors placeholder-gray-600"
+                                   placeholder="+38 (___) ___-__-__">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-widest mb-2">Побажання</label>
+                            <textarea rows="4" 
+                                      class="w-full bg-meat-800 border border-meat-700 text-white px-4 py-3 focus:outline-none focus:border-gold-500 transition-colors placeholder-gray-600 resize-none"
+                                      placeholder="Які продукти вас цікавлять?"></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-gold-600 text-meat-900 font-bold uppercase tracking-widest py-4 hover:bg-gold-500 transition-all duration-300 flex items-center justify-center gap-2">
+                            Відправити заявку
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                        
+                        <p class="text-xs text-gray-600 text-center">
+                            Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-meat-900 border-t border-meat-800 py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="beef" class="w-6 h-6 text-gold-400"></i>
+                        <span class="font-serif text-xl font-bold">М'ясна Лавка</span>
+                    </a>
+                    <p class="text-gray-500 text-sm max-w-sm">
+                        Преміальна м'ясна продукція з особистим підходом до кожного клієнта. Якість, перевірена часом.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium mb-4 uppercase tracking-widest text-xs">Навігація</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-500 hover:text-gold-400 text-sm transition-colors">Про нас</a></li>
+                        <li><a href="#catalog" class="text-gray-500 hover:text-gold-400 text-sm transition-colors">Каталог</a></li>
+                        <li><a href="#contact" class="text-gray-500 hover:text-gold-400 text-sm transition-colors">Доставка</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-medium mb-4 uppercase tracking-widest text-xs">Соціальні мережі</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-meat-800 flex items-center justify-center text-gray-400 hover:bg-gold-500 hover:text-meat-900 transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-meat-800 flex items-center justify-center text-gray-400 hover:bg-gold-500 hover:text-meat-900 transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-meat-800 flex items-center justify-center text-gray-400 hover:bg-gold-500 hover:text-meat-900 transition-all">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-meat-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-xs">© 2024 М'ясна Лавка. Всі права захищено.</p>
+                <div class="flex gap-6 text-xs text-gray-600">
+                    <a href="#" class="hover:text-gray-400 transition-colors">Політика конфіденційності</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors">Умови використання</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('nav-blur', 'shadow-lg');
+            } else {
+                navbar.classList.remove('nav-blur', 'shadow-lg');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Intersection Observer for reveal animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.reveal').forEach((element) => {
+            observer.observe(element);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add button click feedback for product cards
+        document.querySelectorAll('.card-hover button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const originalContent = this.innerHTML;
+                this.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i>';
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    this.innerHTML = originalContent;
+                    lucide.createIcons();
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
